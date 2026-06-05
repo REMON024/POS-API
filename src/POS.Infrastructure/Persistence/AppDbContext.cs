@@ -71,6 +71,17 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Menu>               Menus               => Set<Menu>();
     public DbSet<RoleMenuPermission> RoleMenuPermissions => Set<RoleMenuPermission>();
 
+    // ── Accounting ────────────────────────────────────────────────────────
+    public DbSet<ChartOfAccount>      ChartOfAccounts      => Set<ChartOfAccount>();
+    public DbSet<FiscalPeriod>        FiscalPeriods        => Set<FiscalPeriod>();
+    public DbSet<JournalEntry>        JournalEntries       => Set<JournalEntry>();
+    public DbSet<JournalEntryLine>    JournalEntryLines    => Set<JournalEntryLine>();
+    public DbSet<CashDrawerSession>   CashDrawerSessions   => Set<CashDrawerSession>();
+    public DbSet<CashDrawerTransaction> CashDrawerTransactions => Set<CashDrawerTransaction>();
+    public DbSet<Expense>             Expenses             => Set<Expense>();
+    public DbSet<SupplierInvoice>     SupplierInvoices     => Set<SupplierInvoice>();
+    public DbSet<TaxEntry>            TaxEntries           => Set<TaxEntry>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

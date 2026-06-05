@@ -141,6 +141,8 @@ try
             if (!await roleManager.RoleExistsAsync(role))
                 await roleManager.CreateAsync(new IdentityRole(role));
         }
+
+        await POS.Infrastructure.Persistence.AccountingSeeder.SeedChartOfAccountsAsync(db);
     }
 
     await app.RunAsync();
